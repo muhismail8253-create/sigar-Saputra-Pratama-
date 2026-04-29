@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajakan Futsal</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a0dad, #b266ff);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #ffffff;
+      color: #6a0dad;
+    }
+
+    #yesBtn:hover {
+      background-color: #ddd;
+    }
+
+    #noBtn {
+      background-color: #ff4d6d;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.5rem;
+      margin-top: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⚽ Main Futsal Yuk!</h1>
+  <p>Teman ku, kamu mau main futsal bareng aku gak?</p>
+
+  <button id="yesBtn">Ya 😄</button>
+  <button id="noBtn">Tidak 😅</button>
+
+  <div id="message">
+    Mantap! Kita bakal seru-seruan di lapangan! 🔥⚽
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("message");
+
+  // Tombol tidak kabur
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Jika tekan ya
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
